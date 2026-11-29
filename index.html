@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VECTRA // OS — IIT-JEE Cognitive Performance Instrument</title>
+
+  <!-- Fonts: Strict 2-Face Hierarchy (Inter + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for Zero-Leak Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <!-- Core Motion & Material Law -->
+  <link rel="stylesheet" href="./styles/motion-system.css" />
+</head>
+<body>
+  <!-- Subtle Living Ambient Depth Layer (3.5% Grain + Soft Directional Key Light) -->
+  <div class="ambient-keylight" aria-hidden="true"></div>
+
+  <div class="vectra-shell" id="app-shell">
+    <!-- LEFT COMMAND RAIL -->
+    <aside class="command-rail" aria-label="Primary Workspace Navigation">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="mark-core"></span>
+        </div>
+        <div>
+          <div class="brand-title">VECTRA <span class="mono accent-text">// OS</span></div>
+          <div class="brand-sub mono">JEE TELEMETRY v4.1</div>
+        </div>
+      </div>
+
+      <nav class="rail-nav" id="rail-nav" role="tablist">
+        <div class="rail-active-indicator" id="rail-indicator" aria-hidden="true"></div>
+
+        <button class="rail-item is-active" data-route="stockfish" role="tab" aria-selected="true">
+          <span class="rail-code mono">01</span>
+          <span class="rail-label">Stockfish Autopsy</span>
+          <span class="rail-badge mono">LIVE</span>
+        </button>
+
+        <button class="rail-item" data-route="arena" role="tab" aria-selected="false">
+          <span class="rail-code mono">02</span>
+          <span class="rail-label">NTA Test Arena</span>
+          <span class="rail-tag mono">P2</span>
+        </button>
+
+        <button class="rail-item" data-route="dojo" role="tab" aria-selected="false">
+          <span class="rail-code mono">03</span>
+          <span class="rail-label">20s Opening Dojo</span>
+          <span class="rail-tag mono">P3</span>
+        </button>
+
+        <button class="rail-item" data-route="secondshot" role="tab" aria-selected="false">
+          <span class="rail-code mono">04</span>
+          <span class="rail-label">Second Shot</span>
+          <span class="rail-tag mono">P3</span>
+        </button>
+
+        <button class="rail-item" data-route="circuit" role="tab" aria-selected="false">
+          <span class="rail-code mono">05</span>
+          <span class="rail-label">Concept Circuit</span>
+          <span class="rail-tag mono">P4</span>
+        </button>
+
+        <button class="rail-item" data-route="ghosts" role="tab" aria-selected="false">
+          <span class="rail-code mono">06</span>
+          <span class="rail-label">Ghost Vault 3-7-21</span>
+          <span class="rail-tag mono">P4</span>
+        </button>
+
+        <button class="rail-item" data-route="pyq" role="tab" aria-selected="false">
+          <span class="rail-code mono">07</span>
+          <span class="rail-label">PYQ & OMR Bridge</span>
+          <span class="rail-tag mono">P5</span>
+        </button>
+      </nav>
+
+      <!-- Pinned Aspirant Telemetry Profile (Zero Login Barrier) -->
+      <button class="profile-card glass-l1" id="open-profile-btn" type="button">
+        <div class="card-surface profile-inner">
+          <div class="profile-avatar mono" id="profile-initials">RP</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="profile-name-display">JEE Aspirant</div>
+            <div class="profile-target mono" id="profile-target-display">JEE 2028 · TARGET 99.5+</div>
+          </div>
+          <span class="mono chevron">›</span>
+        </div>
+      </button>
+    </aside>
+
+    <!-- MAIN STAGE -->
+    <div class="workspace-column">
+      <!-- TOP TELEMETRY BAR (56px) -->
+      <header class="telemetry-bar">
+        <div class="bar-left">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="crumb-root mono">VECTRA</span>
+          <span class="crumb-sep mono">/</span>
+          <h1 class="crumb-active" id="active-route-title">180-Min Stockfish Replay & Cognitive ECG</h1>
+        </div>
+
+        <div class="bar-right">
+          <button class="chrome-btn mono" id="sfx-toggle-btn" type="button" title="Toggle Tactile Micro-Acoustics">
+            SFX: <span id="sfx-state">ON</span>
+          </button>
+          <button class="chrome-btn mono" id="export-backup-btn" type="button" title="Export JSON State Backup">
+            EXPORT JSON
+          </button>
+          <button class="chrome-btn mono" id="formula-drawer-btn" type="button">
+            FORMULAS [F]
+          </button>
+        </div>
+      </header>
+
+      <!-- DYNAMIC ROUTE VIEWPORT -->
+      <main class="stage-viewport" id="stage-viewport" aria-live="polite">
+        <!-- Mounted dynamically by Partition Modules -->
+      </main>
+    </div>
+  </div>
+
+  <!-- NON-BLOCKING ASPIRANT PROFILE MODAL (Paired Overlay + Sheet Timing) -->
+  <div class="modal-backdrop" id="profile-modal" aria-hidden="true">
+    <div class="modal-sheet glass-l3" role="dialog" aria-labelledby="profile-modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow mono">ASPIRANT CALIBRATION</div>
+          <h2 id="profile-modal-title">Personal Telemetry Profile</h2>
+        </div>
+        <button class="icon-close mono" id="close-profile-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="profile-form" class="modal-form">
+        <label class="field">
+          <span class="field-label mono">FULL NAME</span>
+          <input type="text" id="input-name" placeholder="e.g. Rushikesh Padghankar" required />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label mono">TARGET YEAR</span>
+            <select id="input-year">
+              <option value="2027">JEE 2027</option>
+              <option value="2028" selected>JEE 2028</option>
+              <option value="2029">JEE 2029</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label mono">TARGET PERCENTILE</span>
+            <input type="text" id="input-percentile" value="99.50+" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label mono">COACHING / INSTITUTE</span>
+          <input type="text" id="input-institute" placeholder="e.g. PW Vidyapeeth / Self-Study" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancel-profile-btn">Cancel</button>
+          <button type="submit" class="btn-copper">Save Calibration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER FORMULA DRAWER SHELL (Expanded with 120+ Formulas in Partition 5) -->
+  <div class="drawer-backdrop" id="formula-drawer" aria-hidden="true">
+    <aside class="drawer-panel glass-l3" role="complementary" aria-label="Quick Formula Reference">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow mono">QUICK REFERENCE</div>
+          <h2>Formula & Root Law Vault</h2>
+        </div>
+        <button class="icon-close mono" id="close-formula-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-body" id="formula-drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="./js/vectra-brain.js"></script>
+  <script src="./js/partition1-stockfish.js"></script>
+</body>
+</html>
